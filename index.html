@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devstack Control Room — pplx-lab</title>
+<meta name="description" content="AI devstack ownership matrix for pv-udpv/pplx-lab: GitHub Copilot Autopilot vs JetBrains Junie across triage, code, review, CI, security, release.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="Control Room">
+        <rect x="1" y="1" width="26" height="26" rx="6" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="9" cy="14" r="2.5" fill="#5cf5b6"/>
+        <circle cx="14" cy="14" r="2.5" fill="currentColor" opacity=".4"/>
+        <circle cx="19" cy="14" r="2.5" fill="currentColor" opacity=".2"/>
+      </svg>
+      <span>Control Room</span>
+    </a>
+    <nav>
+      <a href="#matrix">Matrix</a>
+      <a href="#vendors">Vendors</a>
+      <a href="#breakpoints">Breakpoints</a>
+      <a href="#playbook">Playbook</a>
+      <a href="matrix.xlsx" class="download">Download .xlsx</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">pv-udpv/pplx-lab · 2026-04-20</p>
+    <h1>Which agent should own <em>what</em> in your stack?</h1>
+    <p class="lede">
+      A repo-specific devstack playbook for <strong>pplx-lab</strong> — Python-heavy, self-hosted runners on pv-cargo, 36 private repos on a GitHub Free plan. Two vendors evaluated across six SDLC stages with real handoff breakpoints.
+    </p>
+    <div class="chips">
+      <span class="chip">GitHub Copilot Pro+</span>
+      <span class="chip">JetBrains Junie</span>
+      <span class="chip chip-muted">GitLab Duo — out of scope</span>
+    </div>
+  </div>
+</section>
+
+<section class="repo">
+  <div class="wrap">
+    <div class="grid-repo">
+      <div class="card">
+        <div class="kicker">Plan</div>
+        <div class="big">Free</div>
+        <div class="note">User account · no branch protection on private repos · no CodeQL · 2,000 hosted Actions min/mo</div>
+      </div>
+      <div class="card">
+        <div class="kicker">Copilot</div>
+        <div class="big">Pro+</div>
+        <div class="note">1,500 premium requests/mo · resets 1st UTC · firewall toggle via Settings UI</div>
+      </div>
+      <div class="card">
+        <div class="kicker">CI</div>
+        <div class="big">pv-cargo</div>
+        <div class="note">self-hosted Docker runners · 24 workflows · Copilot setup-steps already wired</div>
+      </div>
+      <div class="card">
+        <div class="kicker">Work</div>
+        <div class="big">18 / 7</div>
+        <div class="note">open issues / open PRs · Copilot code review live on PR #246 · 5 parallel agent configs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="matrix" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ownership matrix</h2>
+      <p class="sub">Who owns each SDLC stage, and why. Filter by stage below.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist">
+      <button class="f-btn active" data-filter="all">All stages</button>
+      <button class="f-btn" data-filter="triage">Triage</button>
+      <button class="f-btn" data-filter="code-changes">Code changes</button>
+      <button class="f-btn" data-filter="code-review">Review</button>
+      <button class="f-btn" data-filter="ci-fixes">CI fixes</button>
+      <button class="f-btn" data-filter="security">Security</button>
+      <button class="f-btn" data-filter="release-prep">Release</button>
+    </div>
+
+    <div id="matrix-grid" class="matrix-grid"></div>
+  </div>
+</section>
+
+<section id="vendors" class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Vendor comparison</h2>
+      <p class="sub">Cost, privacy, context, approvals — side by side.</p>
+    </div>
+
+    <div class="vendor-cols">
+      <div class="vendor-col">
+        <div class="vendor-head">
+          <div class="vendor-name">GitHub Copilot</div>
+          <div class="vendor-tag">Pro+ · $39/mo</div>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Cost</div>
+          <ul>
+            <li>1,500 premium req/mo, resets 1st UTC</li>
+            <li>$0.04 / overage request</li>
+            <li><strong class="risk">2,000 hosted-min/mo</strong> free on private repos — agent burns these</li>
+            <li>Multipliers: GPT-5 mini 0× · Sonnet 4 ≈1× · Opus 4.6 fast 30×</li>
+          </ul>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Privacy</div>
+          <ul>
+            <li><strong class="risk">Training opt-in default April 24, 2026</strong> on Pro/Pro+</li>
+            <li>Agent runs on GitHub-hosted runners → code leaves pv-cargo</li>
+            <li>No IP indemnity on Pro+</li>
+          </ul>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Context</div>
+          <ul>
+            <li>Full repo + MCP default (GitHub MCP, Spaces)</li>
+            <li><code>.github/copilot-instructions.md</code> (4,000-char limit for review)</li>
+            <li>Agentic memory 28-day auto-expiring TTL</li>
+            <li>Path-specific: <code>.github/instructions/**/*.instructions.md</code></li>
+          </ul>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Approvals</div>
+          <ul>
+            <li>Assign issue → 👀 reaction → draft PR</li>
+            <li>Workflow approval click required (fork-PR treatment)</li>
+            <li>PR creator cannot be sole approver</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="vendor-col">
+        <div class="vendor-head">
+          <div class="vendor-name">JetBrains Junie</div>
+          <div class="vendor-tag">AI Pro $10/mo · or BYOK $0</div>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Cost</div>
+          <ul>
+            <li>$10/mo → 10 credits/30d · $30/mo → 35 credits · 1 credit ≈ $1 API</li>
+            <li><strong class="good">BYOK</strong> (Anthropic/OpenAI/Grok/OpenRouter) = $0 JetBrains credits</li>
+            <li>GitHub Action runs on pv-cargo → zero hosted-min burn</li>
+          </ul>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Privacy</div>
+          <ul>
+            <li>With BYOK: provider terms apply (Anthropic/OpenAI 30d retention)</li>
+            <li><strong class="good">Code stays on pv-cargo</strong> — Action runs on your runners</li>
+            <li>IP indemnity not clearly documented</li>
+          </ul>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Context</div>
+          <ul>
+            <li>CLI: @file / @folder context pinning</li>
+            <li><code>.junie/AGENTS.md</code> persistent instructions · <code>.aiignore</code> respected</li>
+            <li>MCP: <code>.junie/mcp.json</code> STDIO + Streamable HTTP — federates with AgentGateway :3000</li>
+            <li>Session memory only (less polished than Copilot)</li>
+          </ul>
+        </div>
+
+        <div class="dim">
+          <div class="dim-label">Approvals</div>
+          <ul>
+            <li>@junie-agent mention · CLI headless · GHA template</li>
+            <li>Brave Mode (blanket) OR Action Allowlist (regex per command)</li>
+            <li>Inline PR comments via bundled MCP server</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="breakpoints" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Where handoffs break</h2>
+      <p class="sub">Concrete failure modes on your Free-plan + self-hosted stack.</p>
+    </div>
+    <div id="breakpoints-list"></div>
+  </div>
+</section>
+
+<section id="playbook" class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>pplx-lab playbook</h2>
+      <p class="sub">Eight actions this week — prioritized by deadline and risk.</p>
+    </div>
+    <ol class="playbook"></ol>
+
+    <div class="download-row">
+      <a href="matrix.xlsx" class="btn-primary">Download comparison spreadsheet (.xlsx)</a>
+      <span class="dl-note">5 sheets · Ownership · Vendor compare · Breakpoints · Playbook · Overview</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Sources: <a href="https://docs.github.com/copilot" target="_blank" rel="noopener">docs.github.com/copilot</a> ·
+      <a href="https://github.blog/changelog" target="_blank" rel="noopener">github.blog/changelog</a> ·
+      <a href="https://www.jetbrains.com/help/ai-assistant/" target="_blank" rel="noopener">jetbrains.com/help/ai-assistant</a> ·
+      <a href="https://junie.jetbrains.com/docs/" target="_blank" rel="noopener">junie.jetbrains.com/docs</a> ·
+      <a href="https://blog.jetbrains.com/junie/" target="_blank" rel="noopener">blog.jetbrains.com/junie</a>
+    </p>
+    <p class="faint">Generated 2026-04-20 for pv-udpv/pplx-lab — anchor repo. Matrix reflects research last 90 days + current docs as of April 2026.</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
